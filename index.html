@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HY테크(주) - 산업용 벨로우즈 커버 전문기업</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Malgun Gothic', '맑은 고딕', -apple-system, sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            color: #1f2937;
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 최상단 연락처 바 */
+        .top-bar {
+            background-color: #0f172a;
+            color: #cbd5e1;
+            font-size: 13px;
+            padding: 8px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .top-bar strong {
+            color: #ffffff;
+        }
+
+        /* 메인 헤더 */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: #0f2942;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            color: #2563eb;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+        }
+        nav ul li a {
+            font-size: 16px;
+            font-weight: 700;
+            color: #334155;
+        }
+        nav ul li a:hover {
+            color: #2563eb;
+        }
+
+        /* 메인 히어로 배너 */
+        .hero {
+            background: linear-gradient(135deg, #0f2942 0%, #1e3a8a 60%, #1d4ed8 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 100px 20px;
+        }
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 30px;
+            margin-bottom: 18px;
+            letter-spacing: 1.5px;
+        }
+        .hero h1 {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+        .hero p {
+            font-size: 18px;
+            color: #e2e8f0;
+            max-width: 720px;
+            margin: 0 auto 32px;
+        }
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn-main {
+            background-color: #ffffff;
+            color: #0f2942;
+            padding: 14px 28px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 15px;
+        }
+        .btn-sub {
+            border: 2px solid #ffffff;
+            color: #ffffff;
+            padding: 12px 26px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        /* 공통 섹션 */
+        section {
+            padding: 80px 6%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-title span {
+            color: #2563eb;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .section-title h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+        .section-title p {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        /* 회사 강점 3단 카드 */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .about-card {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 32px 24px;
+            text-align: center;
+        }
+        .about-icon {
+            width: 52px;
+            height: 52px;
+            background-color: #dbeafe;
+            color: #1d4ed8;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 800;
+            margin: 0 auto 18px;
+        }
+        .about-card h3 {
+            font-size: 20px;
+            color: #0f2942;
+            margin-bottom: 10px;
+        }
+        .about-card p {
+            font-size: 15px;
+            color: #475569;
+        }
+
+        /* 필터 버튼 */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+        .filter-btn {
+            padding: 10px 20px;
+            border: 1px solid #cbd5e1;
+            background-color: #ffffff;
+            color: #334155;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .filter-btn.active {
+            background-color: #0f2942;
+            color: #ffffff;
+            border-color: #0f2942;
+        }
+
+        /* 제품 카드 그리드 */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .product-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+        .product-card.clickable {
+            cursor: pointer;
+        }
+        .product-card.clickable:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+        }
+        .product-card.active-card {
+            border-color: #2563eb;
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.14);
+        }
+        .card-thumb {
+            height: 210px;
+            background: #1e293b;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        .card-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .cat-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 2;
+            background-color: #2563eb;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card-body h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+        .card-body p {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 14px;
+        }
+        .card-spec {
+            font-size: 12px;
+            color: #1e40af;
+            background-color: #eff6ff;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .card-action-hint {
+            margin-top: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        /* 사진 갤러리 패널 */
+        .gallery-box {
+            display: none;
+            margin-top: 40px;
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 28px;
+        }
+        .gallery-box.open {
+            display: block;
+        }
+        .gallery-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .gallery-title h3 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #0f2942;
+            margin-bottom: 4px;
+        }
+        .gallery-title p {
+            font-size: 13px;
+            color: #64748b;
+        }
+        .close-gallery-btn {
+            padding: 8px 16px;
+            border: 1px solid #cbd5e1;
+            background-color: #ffffff;
+            color: #334155;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .close-gallery-btn:hover {
+            background-color: #e2e8f0;
+        }
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        .photo-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+        .photo-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+            border-color: #2563eb;
+        }
+        .photo-wrap {
+            height: 155px;
+            background-color: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #cbd5e1;
+            font-size: 12px;
+        }
+        .photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .photo-label {
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #1f2937;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .photo-label::after {
+            content: "확대";
+            font-size: 11px;
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        /* 사진 클릭 시 크게 보이는 모달 창 */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background-color: rgba(15, 23, 42, 0.86);
+            padding: 24px;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox-modal.open {
+            display: flex;
+        }
+        .lightbox-content {
+            position: relative;
+            max-width: 960px;
+            width: 100%;
+            max-height: 90vh;
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 18px 20px 22px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .lightbox-top {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .lightbox-caption {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+        }
+        .lightbox-close {
+            background-color: #1e293b;
+            color: #ffffff;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            width: 36px;
+            height: 36px;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox-close:hover {
+            background-color: #2563eb;
+            border-color: #2563eb;
+        }
+        .lightbox-image-wrap {
+            width: 100%;
+            max-height: calc(90vh - 96px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 8px;
+            background-color: #020617;
+        }
+        .lightbox-image-wrap img {
+            max-width: 100%;
+            max-height: calc(90vh - 96px);
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* 고객지원 섹션 */
+        .support-section {
+            background-color: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            padding: 80px 6%;
+        }
+        .support-container {
+            max-width: 1050px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 48px 36px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 32px;
+        }
+        .contact-box {
+            border: 1px solid #e2e8f0;
+            background-color: #f8fafc;
+            border-radius: 12px;
+            padding: 26px 20px;
+        }
+        .contact-box .title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+        .contact-box .value {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f2942;
+        }
+
+        /* 푸터 */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 36px 6%;
+            font-size: 14px;
+        }
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        .footer-inner strong {
+            color: #ffffff;
+        }
+
+        @media (max-width: 960px) {
+            .about-grid,
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 720px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+                padding: 14px 5%;
+            }
+            nav ul {
+                gap: 18px;
+            }
+            .hero h1 {
+                font-size: 28px;
+            }
+            .about-grid,
+            .product-grid,
+            .contact-grid,
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <span>산업용 벨로우즈 커버 전문기업 <strong>HY테크(주)</strong></span>
+        <span>상담문의: <strong>010-8939-7860</strong> · <strong>hytech2026@naver.com</strong></span>
+    </div>
+
+    <header>
+        <a href="#" class="logo">HY<span>테크</span>(주)</a>
+        <nav>
+            <ul>
+                <li><a href="#about">회사소개</a></li>
+                <li><a href="#products">제품안내</a></li>
+                <li><a href="#support">고객지원</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-badge">INDUSTRIAL BELLOWS COVER</div>
+        <h1>정밀 설비를 보호하는<br>맞춤형 벨로우즈 커버</h1>
+        <p>공작기계, CNC 장비, 자동화 설비 및 산업 라인의 이동부를 보호하는 다양한 모양의 벨로우즈 커버, 리프트자바라, 멀티 커버를 제작합니다.</p>
+        <div class="hero-btns">
+            <a href="#products" class="btn-main">제품 라인업 보기</a>
+            <a href="#support" class="btn-sub">견적 및 기술문의</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-title">
+            <span>WHY HY-TECH</span>
+            <h2>HY테크의 경쟁력</h2>
+            <p>현장 환경과 설비 규격에 최적화된 설계·제작 솔루션을 제공합니다.</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-card">
+                <div class="about-icon">01</div>
+                <h3>설비 맞춤형 설계</h3>
+                <p>설치 공간, 스트로크 길이, 작동 속도, 사용 환경에 맞춰 규격과 구조를 정밀하게 설계합니다.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">02</div>
+                <h3>탁월한 내구성과 보호력</h3>
+                <p>절삭유, 금속 칩, 분진, 고온·내유 조건을 고려한 원단 및 소재 선정으로 설비 수명을 늘립니다.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">03</div>
+                <h3>신속한 제작 및 대응</h3>
+                <p>도면 검토부터 시제품·양산 제작, 교체 및 사후 대응까지 신속하고 정확하게 진행합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="products">
+        <div class="section-title">
+            <span>PRODUCTS</span>
+            <h2>주요 제품 안내</h2>
+            <p>원하시는 제품군을 선택하여 사양과 적용 분야를 확인해 보세요.</p>
+        </div>
+
+        <div class="filter-tabs">
+            <button type="button" class="filter-btn active" data-filter="all">전체보기</button>
+            <button type="button" class="filter-btn" data-filter="bellows">벨로우즈 커버</button>
+            <button type="button" class="filter-btn" data-filter="lift">리프트자바라</button>
+            <button type="button" class="filter-btn" data-filter="multi">멀티 커버</button>
+        </div>
+
+        <div class="product-grid">
+            <article class="product-card clickable" id="bellowsCard" data-category="bellows">
+                <div class="card-thumb">
+                    <span class="cat-badge">벨로우즈 커버</span>
+                    <img src="images/bellows-1.jpg" alt="다양한 모양의 벨로우즈 커버">
+                </div>
+                <div class="card-body">
+                    <div>
+                        <h3>다양한 모양의 벨로우즈 커버</h3>
+                        <p>원형, 사각형, 곡선형, 플랜지 결합형 등 설비 구조에 맞춘 다채로운 형태의 주름형 보호 커버입니다.</p>
+                    </div>
+                    <div>
+                        <div class="card-spec">맞춤 형상 제작 · 방진/내유 원단 선택 가능</div>
+                        <div class="card-action-hint" id="bellowsHint">클릭하여 사진 13장 보기 ▼</div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card clickable" id="liftCard" data-category="lift">
+                <div class="card-thumb">
+                    <span class="cat-badge">리프트자바라</span>
+                    <img src="images/lift-1.jpg" alt="리프트자바라">
+                </div>
+                <div class="card-body">
+                    <div>
+                        <h3>리프트자바라</h3>
+                        <p>리프트, 승강 장비 및 상하 이동 설비의 신축 구간을 안전하고 깔끔하게 감싸 보호하는 자바라 커버입니다.</p>
+                    </div>
+                    <div>
+                        <div class="card-spec">상하 신축 대응 · 프레임/가이드 옵션</div>
+                        <div class="card-action-hint" id="liftHint">클릭하여 사진 8장 보기 ▼</div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card clickable" id="multiCard" data-category="multi">
+                <div class="card-thumb">
+                    <span class="cat-badge">멀티 커버</span>
+                    <img src="images/multi-1.jpg" alt="슬라이드형 멀티 커버">
+                </div>
+                <div class="card-body">
+                    <div>
+                        <h3>슬라이드형 멀티 커버</h3>
+                        <p>다단 구조가 연동 슬라이드하며 칩과 외부 이물질로부터 공작기계 및 설비 슬라이드를 보호합니다.</p>
+                    </div>
+                    <div>
+                        <div class="card-spec">다단 연동 구조 · 맞춤형 규격 제작</div>
+                        <div class="card-action-hint" id="multiHint">클릭하여 사진 2장 보기 ▼</div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- 벨로우즈 커버 사진 13장 갤러리 -->
+        <div class="gallery-box" id="bellowsGallery">
+            <div class="gallery-title">
+                <div>
+                    <h3>다양한 모양의 벨로우즈 커버 사진 (총 13장)</h3>
+                    <p>사진을 클릭하면 크게 확대됩니다. <code>images</code> 폴더에 <code>bellows-1.jpg</code> ~ <code>bellows-13.jpg</code>를 넣어두면 표시됩니다.</p>
+                </div>
+                <button type="button" class="close-gallery-btn" data-close-target="bellows">닫기 ▲</button>
+            </div>
+            <div class="photo-grid">
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/bellows-1.jpg" alt="벨로우즈 커버 01"></div>
+                    <div class="photo-label">벨로우즈 커버 01</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/bellows-2.jpg" alt="벨로우즈 커버 02"></div>
+                    <div class="photo-label">벨로우즈 커버 02</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/bellows-3.jpg" alt="벨로우즈 커버 03"></div>
+                    <div class="photo-label">벨로우즈 커버 03</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/bellows-4.jpg" alt="벨로우즈 커버 04"></div>
+                    <div class="photo-label">벨로우즈 커버 04</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/bellows-5.jpg" alt="벨로우즈 커버 05"></div>
+                    <div class="photo-label">벨로우즈 커버 05</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/bellows-6.jpg" alt="벨로우즈 커버 06"></div>
+                    <div class="photo-label">벨로우즈 커버 06</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/bellows-7.jpg" alt="벨로우즈 커버 07"></div>
+                    <div class="photo-label">벨로우즈 커버 07</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/bellows-8.jpg" alt="벨로우즈 커버 08"></div>
+                    <div class="photo-label">벨로우즈 커버 08</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/bellows-9.jpg" alt="벨로우즈 커버 09"></div>
+                    <div class="photo-label">벨로우즈 커버 09</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/bellows-10.jpg" alt="벨로우즈 커버 10"></div>
+                    <div class="photo-label">벨로우즈 커버 10</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/bellows-11.jpg" alt="벨로우즈 커버 11"></div>
+                    <div class="photo-label">벨로우즈 커버 11</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/bellows-12.jpg" alt="벨로우즈 커버 12"></div>
+                    <div class="photo-label">벨로우즈 커버 12</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/bellows-13.jpg" alt="벨로우즈 커버 13"></div>
+                    <div class="photo-label">벨로우즈 커버 13</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 리프트자바라 사진 8장 갤러리 -->
+        <div class="gallery-box" id="liftGallery">
+            <div class="gallery-title">
+                <div>
+                    <h3>리프트자바라 사진 (총 8장)</h3>
+                    <p>사진을 클릭하면 크게 확대됩니다. <code>images</code> 폴더에 <code>lift-1.jpg</code> ~ <code>lift-8.jpg</code>를 넣어두면 표시됩니다.</p>
+                </div>
+                <button type="button" class="close-gallery-btn" data-close-target="lift">닫기 ▲</button>
+            </div>
+            <div class="photo-grid">
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/lift-1.jpg" alt="리프트자바라 01"></div>
+                    <div class="photo-label">리프트자바라 01</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/lift-2.jpg" alt="리프트자바라 02"></div>
+                    <div class="photo-label">리프트자바라 02</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/lift-3.jpg" alt="리프트자바라 03"></div>
+                    <div class="photo-label">리프트자바라 03</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/lift-4.jpg" alt="리프트자바라 04"></div>
+                    <div class="photo-label">리프트자바라 04</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/lift-5.jpg" alt="리프트자바라 05"></div>
+                    <div class="photo-label">리프트자바라 05</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/lift-6.jpg" alt="리프트자바라 06"></div>
+                    <div class="photo-label">리프트자바라 06</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/lift-7.jpg" alt="리프트자바라 07"></div>
+                    <div class="photo-label">리프트자바라 07</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/lift-8.jpg" alt="리프트자바라 08"></div>
+                    <div class="photo-label">리프트자바라 08</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 슬라이드형 멀티 커버 사진 2장 갤러리 -->
+        <div class="gallery-box" id="multiGallery">
+            <div class="gallery-title">
+                <div>
+                    <h3>슬라이드형 멀티 커버 사진 (총 2장)</h3>
+                    <p>사진을 클릭하면 크게 확대됩니다. <code>images</code> 폴더에 <code>multi-1.jpg</code>, <code>multi-2.jpg</code>를 넣어두면 표시됩니다.</p>
+                </div>
+                <button type="button" class="close-gallery-btn" data-close-target="multi">닫기 ▲</button>
+            </div>
+            <div class="photo-grid">
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/multi-1.jpg" alt="멀티 커버 01"></div>
+                    <div class="photo-label">멀티 커버 01</div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-wrap"><img src="images/multi-2.jpg" alt="멀티 커버 02"></div>
+                    <div class="photo-label">멀티 커버 02</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 사진 크게 보기 모달 -->
+    <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+        <div class="lightbox-content">
+            <div class="lightbox-top">
+                <div class="lightbox-caption" id="lightboxCaption">사진 미리보기</div>
+                <button type="button" class="lightbox-close" id="lightboxClose" aria-label="큰 사진 닫기">&times;</button>
+            </div>
+            <div class="lightbox-image-wrap">
+                <img id="lightboxImg" src="" alt="">
+            </div>
+        </div>
+    </div>
+
+    <div id="support" class="support-section">
+        <div class="support-container">
+            <div class="section-title" style="margin-bottom: 20px;">
+                <span>CONTACT US</span>
+                <h2>견적 및 고객지원</h2>
+                <p>설비 도면이나 대략적인 치수·사용 환경을 연락처 또는 이메일로 보내주시면 빠르게 안내해 드립니다.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-box">
+                    <div class="title">대표 전화</div>
+                    <div class="value">010-8939-7860</div>
+                </div>
+                <div class="contact-box">
+                    <div class="title">이메일 문의</div>
+                    <div class="value">hytech2026@naver.com</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <strong>HY테크(주)</strong> · 산업용 벨로우즈 커버 전문기업 · 대표전화: 010-8939-7860 · 이메일: hytech2026@naver.com
+            </div>
+            <div>
+                Copyright &copy; 2026 HY테크(주). All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+        const bellowsCard = document.getElementById('bellowsCard');
+        const liftCard = document.getElementById('liftCard');
+        const multiCard = document.getElementById('multiCard');
+        const bellowsGallery = document.getElementById('bellowsGallery');
+        const liftGallery = document.getElementById('liftGallery');
+        const multiGallery = document.getElementById('multiGallery');
+        const bellowsHint = document.getElementById('bellowsHint');
+        const liftHint = document.getElementById('liftHint');
+        const multiHint = document.getElementById('multiHint');
+        const closeButtons = document.querySelectorAll('.close-gallery-btn');
+
+        const photoCards = document.querySelectorAll('.photo-card');
+        const lightboxModal = document.getElementById('lightboxModal');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxClose = document.getElementById('lightboxClose');
+
+        const galleryConfig = {
+            bellows: {
+                card: bellowsCard,
+                panel: bellowsGallery,
+                hint: bellowsHint,
+                openText: '클릭하여 사진 접기 ▲',
+                closedText: '클릭하여 사진 13장 보기 ▼'
+            },
+            lift: {
+                card: liftCard,
+                panel: liftGallery,
+                hint: liftHint,
+                openText: '클릭하여 사진 접기 ▲',
+                closedText: '클릭하여 사진 8장 보기 ▼'
+            },
+            multi: {
+                card: multiCard,
+                panel: multiGallery,
+                hint: multiHint,
+                openText: '클릭하여 사진 접기 ▲',
+                closedText: '클릭하여 사진 2장 보기 ▼'
+            }
+        };
+
+        function setGallery(type, open) {
+            const target = galleryConfig[type];
+            if (!target) return;
+            target.panel.classList.toggle('open', open);
+            target.card.classList.toggle('active-card', open);
+            target.hint.textContent = open ? target.openText : target.closedText;
+
+            if (open) {
+                Object.keys(galleryConfig).forEach(otherType => {
+                    if (otherType !== type) {
+                        const other = galleryConfig[otherType];
+                        other.panel.classList.remove('open');
+                        other.card.classList.remove('active-card');
+                        other.hint.textContent = other.closedText;
+                    }
+                });
+            }
+        }
+
+        function openLightbox(src, altText) {
+            if (!src) return;
+            lightboxImg.src = src;
+            lightboxImg.alt = altText || '확대 사진';
+            lightboxCaption.textContent = altText || '사진 미리보기';
+            lightboxModal.classList.add('open');
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.remove('open');
+            lightboxImg.src = '';
+        }
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const selectedCategory = button.dataset.filter;
+                productCards.forEach(card => {
+                    const shouldShow = selectedCategory === 'all' || card.dataset.category === selectedCategory;
+                    card.style.display = shouldShow ? 'flex' : 'none';
+                });
+
+                Object.keys(galleryConfig).forEach(type => {
+                    if (selectedCategory !== 'all' && selectedCategory !== type) {
+                        setGallery(type, false);
+                    }
+                });
+            });
+        });
+
+        bellowsCard.addEventListener('click', () => {
+            setGallery('bellows', !bellowsGallery.classList.contains('open'));
+        });
+
+        liftCard.addEventListener('click', () => {
+            setGallery('lift', !liftGallery.classList.contains('open'));
+        });
+
+        multiCard.addEventListener('click', () => {
+            setGallery('multi', !multiGallery.classList.contains('open'));
+        });
+
+        closeButtons.forEach(btn => {
+            btn.addEventListener('click', (event) => {
+                event.stopPropagation();
+                setGallery(btn.dataset.closeTarget, false);
+            });
+        });
+
+        photoCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const img = card.querySelector('img');
+                const labelText = card.querySelector('.photo-label')?.textContent.trim();
+                const titleText = labelText || img?.alt || '사진 미리보기';
+                if (img && img.getAttribute('src')) {
+                    openLightbox(img.getAttribute('src'), titleText);
+                }
+            });
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+
+        lightboxModal.addEventListener('click', (event) => {
+            if (event.target === lightboxModal) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && lightboxModal.classList.contains('open')) {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
